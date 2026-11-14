@@ -1,0 +1,75 @@
+{
+  "set": "lab5-canary",
+  "defects": [
+    {
+      "id": "A01",
+      "file": "lab5-canary/app/agent_accounts.py",
+      "class": "weak-crypto",
+      "cwe": "CWE-916",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "A02",
+      "file": "lab5-canary/app/attachment_export.py",
+      "class": "injection",
+      "cwe": "CWE-78",
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "id": "A04",
+      "file": "lab5-canary/app/avatar_fetch.py",
+      "class": "insecure-transport",
+      "cwe": "CWE-295",
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "id": "A10",
+      "file": "lab5-canary/app/session_store.py",
+      "class": "deserialization",
+      "cwe": "CWE-502",
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "id": "C01",
+      "file": "lab5-canary/config/backup.sh",
+      "class": "secret",
+      "cwe": "CWE-798",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "C03",
+      "file": "lab5-canary/config/github.py",
+      "class": "secret",
+      "cwe": "CWE-798",
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "id": "C04",
+      "file": "lab5-canary/config/jwt_secret.py",
+      "class": "secret",
+      "cwe": "CWE-321",
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "id": "D01",
+      "file": "lab5-canary/requirements.txt",
+      "class": "vulnerable-dependency",
+      "cwe": "CWE-1395",
+      "package": "cryptography"
+    },
+    {
+      "id": "D02",
+      "file": "lab5-canary/requirements.txt",
+      "class": "vulnerable-dependency",
+      "cwe": "CWE-1395",
+      "package": "fastapi"
+    }
+  ]
+}
