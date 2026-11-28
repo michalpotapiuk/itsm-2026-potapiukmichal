@@ -1,0 +1,56 @@
+13:28:40 candidate itsmlab.local/lab6-candidate:8f0b56d9208d, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+13:28:40 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+13:28:40 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+13:28:40 weights now 100 0
+13:28:40 action [closed-loop] isolate candidate at weight zero
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Starting 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Started 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Healthy 
+13:28:41 svcdesk-canary runs itsmlab.local/lab6-candidate:8f0b56d9208d
+13:28:41 action [closed-loop] start candidate with unchanged service configuration
+13:28:47 action [read-only] read step baseline counters at time 1795872526
+13:28:47 weights now 90 10
+13:28:47 action [closed-loop] set stable/canary weights 90/10
+13:28:52 action [read-only] read canary counts: total=0 errors=0 slow=0 age=5s at=1795872531
+13:28:52 gate weight=10 age=5 count=0 errors=0 slow=0 limits=0.05/0.1
+13:28:57 action [read-only] read canary counts: total=20 errors=0 slow=0 age=10s at=1795872536
+13:28:57 gate weight=10 age=10 count=20 errors=0 slow=0 limits=0.05/0.1
+13:29:02 action [read-only] read canary counts: total=40 errors=0 slow=0 age=15s at=1795872541
+13:29:02 gate weight=10 age=15 count=40 errors=0 slow=0 limits=0.05/0.1
+13:29:07 action [read-only] read canary counts: total=60 errors=0 slow=0 age=20s at=1795872546
+13:29:07 gate weight=10 age=20 count=60 errors=0 slow=0 limits=0.05/0.1
+13:29:08 action [read-only] read recent completion rates canary=4 stable=36.1
+13:29:13 action [read-only] read canary counts: total=80 errors=0 slow=0 age=26s at=1795872552
+13:29:13 gate weight=10 age=26 count=80 errors=0 slow=0 limits=0.05/0.1
+13:29:13 action [read-only] read recent completion rates canary=4 stable=36
+13:29:18 action [read-only] read canary counts: total=100 errors=0 slow=0 age=31s at=1795872557
+13:29:18 gate weight=10 age=31 count=100 errors=0 slow=0 limits=0.05/0.1
+13:29:18 action [read-only] read recent completion rates canary=4 stable=36
+13:29:23 action [read-only] read canary counts: total=120 errors=0 slow=0 age=36s at=1795872562
+13:29:23 gate weight=10 age=36 count=120 errors=0 slow=0 limits=0.05/0.1
+13:29:23 action [read-only] read recent completion rates canary=4 stable=36
+13:29:28 action [read-only] read canary counts: total=140 errors=0 slow=0 age=41s at=1795872567
+13:29:28 gate weight=10 age=41 count=140 errors=0 slow=0 limits=0.05/0.1
+13:29:28 action [read-only] read recent completion rates canary=3.99800099950025 stable=36
+13:29:33 action [read-only] read canary counts: total=160 errors=0 slow=0 age=46s at=1795872572
+13:29:33 gate weight=10 age=46 count=160 errors=0 slow=0 limits=0.05/0.1
+13:29:33 action [read-only] read recent completion rates canary=4 stable=35.98920323902829
+13:29:33 action [read-only] read step baseline counters at time 1795872572
+13:29:33 weights now 50 50
+13:29:33 action [closed-loop] set stable/canary weights 50/50
+13:29:38 action [read-only] read canary counts: total=20 errors=0 slow=0 age=5s at=1795872577
+13:29:38 gate weight=50 age=5 count=20 errors=0 slow=0 limits=0.05/0.1
+13:29:43 action [read-only] read canary counts: total=120 errors=1 slow=0 age=10s at=1795872582
+13:29:43 gate weight=50 age=10 count=120 errors=1 slow=0 limits=0.05/0.1
+13:29:48 action [read-only] read canary counts: total=220 errors=2 slow=0 age=15s at=1795872587
+13:29:48 gate weight=50 age=15 count=220 errors=2 slow=0 limits=0.05/0.1
+13:29:53 action [read-only] read canary counts: total=320 errors=3 slow=0 age=20s at=1795872592
+13:29:53 gate weight=50 age=20 count=320 errors=3 slow=0 limits=0.05/0.1
+13:29:53 action [read-only] read recent completion rates canary=20 stable=20.1
+13:29:53 weights now 0 100
+13:29:53 action [closed-loop] promote candidate with weights 0/100 after every measured step passed
+13:29:53 record: /tmp/itsmlab6-pze20kdu/run-2-rc.2/record/CHANGE.md
+13:29:53 outcome: promoted - all configured steps met duration, sample count, burn thresholds and throughput checks (73 s)

@@ -1,0 +1,26 @@
+13:30:46 candidate itsmlab.local/lab6-candidate:42395cd2fe22, stable ghcr.io/swasik/svcdesk-v2-seeded:2.0.0, strategy canary
+13:30:46 config: SLO window 28d; availability 0.995 (max burn 10); latency 0.99 under 0.3s (max burn 10); min_requests 150; interval 5s; timeout 170s; steps 10 50 % for 45 20 s
+13:30:46 Prometheus http://prometheus:9090; Caddy admin http://edge:2019
+13:30:46 weights now 100 0
+13:30:46 action [closed-loop] isolate candidate at weight zero
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Recreate 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Recreated 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Starting 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Started 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Waiting 
+ Container itsmlab6-d622eca4-svcdesk-canary-1 Healthy 
+13:30:47 svcdesk-canary runs itsmlab.local/lab6-candidate:42395cd2fe22
+13:30:47 action [closed-loop] start candidate with unchanged service configuration
+13:30:53 action [read-only] read step baseline counters at time 1795872652
+13:30:53 weights now 90 10
+13:30:53 action [closed-loop] set stable/canary weights 90/10
+13:30:58 action [read-only] read canary counts: total=0 errors=0 slow=0 age=5s at=1795872657
+13:30:58 gate weight=10 age=5 count=0 errors=0 slow=0 limits=0.05/0.1
+13:31:03 action [read-only] read canary counts: total=20 errors=0 slow=10 age=10s at=1795872662
+13:31:03 gate weight=10 age=10 count=20 errors=0 slow=10 limits=0.05/0.1
+13:31:08 action [read-only] read canary counts: total=40 errors=0 slow=20 age=15s at=1795872667
+13:31:08 gate weight=10 age=15 count=40 errors=0 slow=20 limits=0.05/0.1
+13:31:08 weights now 100 0
+13:31:08 action [closed-loop] restore stable/canary weights 100/0
+13:31:08 record: /tmp/itsmlab6-pze20kdu/run-3-rc.3/record/CHANGE.md
+13:31:08 outcome: rolled-back - latency: 20 slow in 40 canary searches exceeds bad-share threshold 0.1 (22 s)
