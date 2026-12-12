@@ -1,0 +1,6 @@
+{"target":"DynamoDB_20120810.CreateTable","body":{"TableName":"lab7_ticket_history","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket_id","AttributeType":"S"},{"AttributeName":"sequence","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket_id","KeyType":"HASH"},{"AttributeName":"sequence","KeyType":"RANGE"}]}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"lab7_ticket_history","Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"1"},"phase":{"S":"created"}},"ConditionExpression":"attribute_not_exists(ticket_id)"}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"lab7_ticket_history","Item":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"},"phase":{"S":"resolved"}},"ConditionExpression":"attribute_not_exists(ticket_id)"}}
+{"target":"DynamoDB_20120810.GetItem","body":{"TableName":"lab7_ticket_history","Key":{"ticket_id":{"S":"LAB7-1"},"sequence":{"N":"2"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.Query","body":{"TableName":"lab7_ticket_history","KeyConditionExpression":"ticket_id = :id","ExpressionAttributeValues":{":id":{"S":"LAB7-1"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.DeleteTable","body":{"TableName":"lab7_ticket_history"}}
