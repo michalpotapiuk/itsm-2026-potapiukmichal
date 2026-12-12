@@ -1,4 +1,4 @@
-# ai-generated: 100% - generated with ChatGPT to validate the Lab 2 svcdesk API
+# ai-generated: 100% - ChatGPT wrote the svcdesk API suite and Codex added the Lab 7 stream regression.
 
 import json
 import os
@@ -175,6 +175,32 @@ def run_tests():
         and metrics["counts"]["deployments"] == 0,
         "empty DORA log",
     )
+
+    weekend = "2026-12-12T09:00:00Z"
+    status, weekend_ticket = request(
+        "POST",
+        "/tickets",
+        {
+            "title": "Weekend ticket",
+            "reporter": {"name": "Test User"},
+            "impact": 2,
+            "urgency": 2,
+        },
+        headers={"X-Test-Clock": weekend},
+    )
+    check(status == 201, "create a business-hours SLA ticket on a weekend")
+    if status == 201:
+        status, events = request("GET", "/dora/ticket-events")
+        check(
+            status == 200 and {
+                "ticket_id": weekend_ticket["id"],
+                "at": weekend,
+                "phase": "created",
+                "priority": weekend_ticket["priority"],
+                "state": "new",
+            } in events,
+            "ticket-event stream includes the weekend creation",
+        )
 
     print(f"ITSMLAB-TESTS: passed={passed} failed={failed}")
 

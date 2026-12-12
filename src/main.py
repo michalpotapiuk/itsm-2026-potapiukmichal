@@ -1,4 +1,4 @@
-# ai-generated: 100% - generated with ChatGPT from the course API.md and REQUIREMENTS.md
+# ai-generated: 100% - ChatGPT wrote the course API and Codex fixed the SLA clock import for Lab 7.
 from __future__ import annotations
 
 import json
@@ -7,6 +7,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timedelta, timezone, time
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -14,7 +15,6 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -1503,7 +1503,7 @@ HTTP_REQUEST_DURATION = Histogram(
 
 @app.middleware("http")
 async def prometheus_http_metrics(request: Request, call_next):
-    start = time.perf_counter()
+    start = perf_counter()
 
     try:
         response = await call_next(request)
@@ -1525,7 +1525,7 @@ async def prometheus_http_metrics(request: Request, call_next):
                 http_request_method=request.method,
                 http_route=route_label,
                 http_response_status_code=str(status_code),
-            ).observe(time.perf_counter() - start)
+            ).observe(perf_counter() - start)
 
 
 @app.get("/metrics")
